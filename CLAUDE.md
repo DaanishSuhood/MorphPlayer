@@ -19,7 +19,8 @@ through yt-dlp, which the app downloads itself at the user's request.
 ## Decisions to keep
 
 - **MIT licence: no GPL dependencies.** LibVLC and LibVLCSharp are LGPL, used unmodified and dynamically linked;
-  `publish.ps1` ships `LICENSE.txt` and `THIRD-PARTY-NOTICES.md` with the binaries because the LGPL asks for it.
+  `publish.ps1` ships `LICENSE.txt` and `THIRD-PARTY-NOTICES.md` (with the full LGPL text) with the binaries because
+  the LGPL asks for it, and every release attaches `THIRD-PARTY-NOTICES.md` too.
   yt-dlp (Unlicense) and Deno (MIT) are fetched at runtime into `%LOCALAPPDATA%\MorphPlayer\tools`, never shipped.
 - LibVLC stays out of the single-file exe (`KeepLibVlcOutOfSingleFile`): it loads ~320 plugins from
   `libvlc\<arch>\` on disk, and `App.InitializeLibVlc` points LibVLCSharp there because the assembly path is empty
